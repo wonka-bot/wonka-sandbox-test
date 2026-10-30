@@ -7,3 +7,7 @@ def test_the_package_imports() -> None:
 
 def test_greet() -> None:
     assert sandbox_test.greet("World") == "Hello, World!"
+
+
+def test_farewell() -> None:
+    assert sandbox_test.farewell("World") == "Goodbye, World!"
