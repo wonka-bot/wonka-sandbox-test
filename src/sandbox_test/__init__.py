@@ -9,3 +9,8 @@ def greet(name: str) -> str:
 def farewell(name: str) -> str:
     """Return a farewell for ``name``."""
     return f"Goodbye, {name}!"
+
+
+def i_will_be_back() -> str:
+    """Return a catchphrase."""
+    return "I'll be back"
