@@ -1,7 +1,8 @@
 # wonka-sandbox-test
 
-Tasks for comparing models through Wonka. Each task has input and expected-output
-files in `tasks/task-NN/tests/`, and its solution goes in
+Tasks for comparing models through Wonka. Each task has an issue template without a
+language in `tasks/task-NN/issue.md`, input and expected-output files in
+`tasks/task-NN/tests/`, and its solution goes in
 `solutions/<language>/sol-task-NN/`.
 
 ```bash
