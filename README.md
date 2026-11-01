@@ -1,8 +1,12 @@
 # wonka-sandbox-test
 
-A small uv project for testing Wonka's Podman sandbox with real issues.
+Tasks for comparing models through Wonka. Each task has input and expected-output
+files in `tasks/task-NN/tests/`, and its solution goes in
+`solutions/<language>/sol-task-NN/`.
 
 ```bash
-uv sync
-uv run pytest
+make test-rust
+make test-cpp
 ```
+
+The commands need the compilers and vendored crates of the sandbox image.
