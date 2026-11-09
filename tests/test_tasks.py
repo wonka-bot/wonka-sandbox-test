@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).parent.parent
-LANGUAGES = ["rust", "cpp"]
+LANGUAGES = ["rust", "cpp", "go", "node", "python"]
 
 
 @pytest.mark.parametrize("language", LANGUAGES)
