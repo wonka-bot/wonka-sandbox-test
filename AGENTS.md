@@ -1,7 +1,6 @@
 # Layout
 
-- `tasks/task-NN/issue.md` is the task's issue. Tasks 01 and 02 leave the language open;
-  later tasks name it.
+- `tasks/task-NN/issue.md` is the task's issue, which names the language.
 - `tasks/task-NN/tests/` holds each task's `NNN.in.txt` and `NNN.out.txt` files.
 - `tasks/task-NN/check.py`, when present, scores the output in place of `NNN.out.txt`,
   because the task has more than one correct answer.
