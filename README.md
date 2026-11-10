@@ -12,7 +12,7 @@ Tasks for comparing models through Wonka. Each task has an issue in
 | task-02 | C++ | Rectangular minimum-cost assignment |
 | task-03 | Node.js | Delaunay triangulation, with an optional SVG drawing |
 | task-04 | Python + NumPy | Game of Life, with an optional HTML animation |
-| task-05 | Go | Dining philosophers |
+| task-05 | Go | Dining philosophers, with an optional SVG timeline |
 
 ```bash
 make test-rust

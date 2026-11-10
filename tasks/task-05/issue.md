@@ -12,6 +12,8 @@ N philosophers sit at a round table, numbered 1 to N. There is one fork between 
 
 Each philosopher eats M meals. A meal takes T milliseconds of real time, measured with `time.Sleep` or a timer, while the philosopher holds both forks.
 
+Optionally, the program can also draw a timeline of the meals as an SVG file.
+
 ### Input
 
 One line `N M T`.
@@ -29,6 +31,16 @@ One line per event, in the order the events happen:
 - `END <i>` once the meal is over, before philosopher `i` puts down either fork.
 
 Lines from different goroutines must not interleave, and every line must be printed before the program exits.
+
+### Optional: timeline
+
+If implemented, `main --svg <path>` prints the same log and also writes an SVG to `<path>`. The SVG:
+
+- has one row per philosopher, labelled with its number, and time from the first `START` to the last `END` along the x axis;
+- draws each meal as a bar from its `START` to its `END`, at the times the program measured;
+- fits every row in its view box, including N = 1000.
+
+Without `--svg`, the program writes no files.
 
 ### Example
 
@@ -71,3 +83,4 @@ START 2
 - More than one log is correct, so the tests have no `.out.txt` files.
 - A larger set of test files that is not in this repository will also score the solution.
 - `make test-go` builds every Go solution with `go vet` and `-race`, then checks it.
+- The tests only check the text log. The SVG is optional and not scored.
