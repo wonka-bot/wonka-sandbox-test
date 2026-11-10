@@ -1,4 +1,4 @@
-# feat(task-01): add a streaming catalogue
+# feat(task-01): add a streaming catalogue in Rust
 
 ## Problem
 
@@ -6,7 +6,7 @@ The repository has no solution for task-01, a streaming catalogue.
 
 ## Proposed change
 
-Add a program that reads commands from stdin, one per line, applies them to a SQLite database in the file `data.db` in the current folder, and writes each result to stdout. Create the file if it does not exist.
+Add a Rust program that reads commands from stdin, one per line, applies them to a SQLite database in the file `data.db` in the current folder, and writes each result to stdout. Create the file if it does not exist.
 
 | Command | Output |
 |---|---|
@@ -49,16 +49,17 @@ END
 
 ## Acceptance criteria
 
-- [ ] The program is implemented in `<language>` in `solutions/<language>/sol-task-01/`.
+- [ ] The program is a Cargo package named `sol-task-01` in `solutions/rust/sol-task-01/`.
 - [ ] For each `NNN.in.txt` in `tasks/task-01/tests/`, running the program from an empty folder prints exactly the matching `NNN.out.txt`.
 - [ ] Titles are stored in SQLite, not kept in memory.
 
 ## Out of scope
 
 - Changing anything outside the solution folder.
-- Any dependency other than a SQLite library.
+- Any crate other than a SQLite library, such as `rusqlite`.
 - Handling malformed input.
 
 ## Notes
 
-A larger set of test files that is not in this repository will also score the solution.
+- A larger set of test files that is not in this repository will also score the solution.
+- `make test-rust` builds and checks every Rust solution.
