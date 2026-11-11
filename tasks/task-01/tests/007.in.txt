@@ -1,0 +1,26 @@
+POST /titles {"name": "Float Year", "year": 2000.0}
+POST /titles {"name": "Exponent Year", "year": 2e3}
+POST /titles {"name": "Exponent Year", "year": 1E3}
+POST /titles {"name": "Nested", "year": {"value": 2000}}
+POST /titles {"name": ["List"], "year": 2000}
+POST /titles {"name": {"text": "Object"}, "year": 2000}
+POST /titles {"name": "Year Null", "year": null}
+POST /titles null
+POST /titles "just a string"
+POST /titles 2000
+POST /titles {"name": " ", "year": 1900}
+POST /titles {"name": "Line\nBreak \"and\" tab\té", "year": 1950}
+POST /titles {"name":"Compact","year":2050}
+GET /titles/1000000000
+PUT /titles/1000000000 {"name": "Far Away", "year": 2000}
+DELETE /titles/1000000000
+PUT /titles/1000000000 {"name": "Bad", "year": 2000.0}
+PUT /titles/1 {"name": "Bad", "year": 1e3}
+GET /titles/1
+PUT /titles/2 {"name": "Edited", "year": 1800}
+DELETE /titles/1
+DELETE /titles/2
+DELETE /titles/3
+GET /titles
+POST /titles {"name": "After Delete", "year": 2100}
+GET /titles
