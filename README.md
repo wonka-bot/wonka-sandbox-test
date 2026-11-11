@@ -23,3 +23,24 @@ make test-python
 ```
 
 The commands need the sandbox image's toolchains.
+
+## Compare models
+
+`scripts/bench.py` runs `wonka plan` and `wonka apply` on every open task issue
+with each model, then scores each solution with `scripts/run-tests.sh` in
+Wonka's container:
+
+```bash
+WONKA_CONFIG=~/Projects/Wonka/config.toml \
+  python3 scripts/bench.py --models deepseek glm-high gemini-high --tasks 5 6 7
+```
+
+- A model is a profile, `provider:model`, or `NAME=config.toml` for a whole
+  role setup.
+- Each model gets its own config, workspace, and `bench/<model>/` branches,
+  with `auto_merge = "never"`, so its pull requests stay drafts.
+- `bench-results/results.csv` holds every metric, and
+  `bench-results/summary.md` has one table per task and totals per model.
+- A finished run is skipped; `--reset` runs it again, closing its earlier pull
+  request and deleting its branch. `--report-only` rebuilds the tables.
+- The Rust and C++ tasks need images for those toolchains in the Wonka config.
