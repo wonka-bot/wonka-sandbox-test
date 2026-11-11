@@ -1,0 +1,26 @@
+POST /titles
+POST /titles not json
+POST /titles [1, 2]
+POST /titles {}
+POST /titles {"year": 2000}
+POST /titles {"name": "No Year"}
+POST /titles {"name": "", "year": 2000}
+POST /titles {"name": 42, "year": 2000}
+POST /titles {"name": null, "year": 2000}
+POST /titles {"name": "Year As Text", "year": "2000"}
+POST /titles {"name": "Fraction", "year": 2000.5}
+POST /titles {"name": "Bool", "year": true}
+POST /titles {"name": "Too Old", "year": 1799}
+POST /titles {"name": "Too New", "year": 2101}
+POST /titles {"name": "Negative", "year": -5}
+POST /titles {"name": "Huge", "year": 99999999999999999999}
+GET /titles
+POST /titles {"name": "Extra", "year": 1999, "id": 77, "rating": 5}
+PUT /titles/1 {"name": "", "year": 2000}
+PUT /titles/1 {"year": 2000}
+PUT /titles/9 not json
+PUT /titles/9 {"name": "Missing", "year": 2000}
+PUT /titles/1 {"name": "Renamed", "year": 2000, "id": 5}
+GET /titles/1
+GET /titles/5
+GET /titles

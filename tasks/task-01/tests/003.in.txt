@@ -1,9 +1,11 @@
-ADD A 2000
-ADD B 2001
-DELETE 2
-ADD C 2002
-DELETE 1
-DELETE 3
-LIST
-ADD D 2003
-GET 4
+POST /titles {"name": "A", "year": 2000}
+POST /titles {"name": "B", "year": 2001}
+DELETE /titles/2
+POST /titles {"name": "C", "year": 2002}
+DELETE /titles/1
+DELETE /titles/3
+DELETE /titles/3
+GET /titles
+POST /titles {"name": "D", "year": 2003}
+GET /titles/4
+GET /titles/2

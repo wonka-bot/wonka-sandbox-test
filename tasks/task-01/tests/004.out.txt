@@ -1,5 +1,0 @@
-1
-OK
-1 "quoted";-- 2001
-1 "quoted";-- 2001
-END

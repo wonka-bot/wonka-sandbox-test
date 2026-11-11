@@ -1,4 +1,7 @@
-ADD x');DROP/**/TABLE/**/titles;-- 2000
-UPDATE 1 "quoted";-- 2001
-GET 1
-LIST
+POST /titles {"name": "x');DROP TABLE titles;--", "year": 2000}
+PUT /titles/1 {"name": "\"quoted\";-- \\ back", "year": 2001}
+GET /titles/1
+POST /titles {"name": "Amélie é 東京 🎬", "year": 2001}
+POST /titles {"name": "  spaced  out  ", "year": 1800}
+POST /titles {"name": "%s %d NULL", "year": 2100}
+GET /titles
