@@ -1,4 +1,4 @@
-LIST
-GET 1
-UPDATE 1 Nobody 2000
-DELETE 1
+GET /titles
+GET /titles/1
+PUT /titles/1 {"name": "Nobody", "year": 2000}
+DELETE /titles/1

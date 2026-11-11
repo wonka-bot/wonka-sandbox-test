@@ -8,7 +8,7 @@ Tasks for comparing models through Wonka. Each task has an issue in
 
 | Task | Language | Problem |
 |---|---|---|
-| task-01 | Rust | Streaming catalogue in SQLite |
+| task-01 | Rust | Catalogue CRUD API over HTTP, stored in SQLite |
 | task-02 | C++ | Rectangular minimum-cost assignment |
 | task-03 | Node.js | Delaunay triangulation, with an optional SVG drawing |
 | task-04 | Python + NumPy | Game of Life, with an optional HTML animation |

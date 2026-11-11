@@ -1,7 +1,7 @@
-ADD Dark_Harbor 2021
-ADD Iron_Tide 2019
-UPDATE 1 Dark_Harbor 2022
-DELETE 2
-GET 2
-ADD O'Brien 2020
-LIST
+POST /titles {"name": "Dark Harbor", "year": 2021}
+POST /titles {"name": "Iron Tide", "year": 2019}
+PUT /titles/1 {"name": "Dark Harbor", "year": 2022}
+DELETE /titles/2
+GET /titles/2
+POST /titles {"name": "O'Brien", "year": 2020}
+GET /titles
