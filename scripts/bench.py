@@ -4,8 +4,10 @@
     WONKA_CONFIG=~/.wonka/config.toml python3 scripts/bench.py deepseek glm-high
 
 Each model is a profile that runs every role, with its own workspace and
-`bench/<model>/` branches, and auto-merge off. Each run starts fresh: it closes
-the model's earlier pull request for the task and deletes its branch.
+`bench/<model>/` branches, and auto-merge off. Each run has its own config and
+database in `bench-results/<model>/<issue>/` and starts fresh: it closes the
+model's earlier pull request for the task, deletes its branch, its clone and its
+database.
 """
 
 import argparse
@@ -25,6 +27,7 @@ ROLES += ["amend", "lessons", "commit", "pull_request", "reply"]
 LANGUAGES = {"01": "rust", "02": "cpp", "03": "node", "04": "python", "05": "go"}
 COLUMNS = ["model", "status", "cases", "criteria", "rounds", "steps", "minutes"]
 COLUMNS += ["input", "output"]
+DATABASE = "wonka.db"
 
 
 def gh(*args: str) -> str:
@@ -44,17 +47,22 @@ def dump_toml(data: dict, prefix: str = "") -> str:
     return text
 
 
-def write_config(model: str, base: Path) -> Path:
-    """Point every role at `model`, in its own workspace and branches."""
+def write_config(model: str, issue: int, base: Path) -> Path:
+    """Point every role at `model`, in its own workspace, branches and database.
+
+    The database holds the issue's plan and log, so one per run lets a reset
+    start the task over by deleting it.
+    """
     data = tomllib.loads(base.read_text())
     paths, github = data.setdefault("paths", {}), data.setdefault("github", {})
     for table, key in ((paths, "prompts"), (github, "app_key_file")):
         if key in table:  # relative to the config's folder, which changes
             table[key] = str((base.parent / table[key]).expanduser().resolve())
     data["roles"] = dict.fromkeys(ROLES, model)
+    folder = OUT / model / str(issue)
     paths["workspace"] = str(OUT / model / "workspace")
+    paths["database"] = str(folder / DATABASE)
     github.update(branch_prefix=f"bench/{model}/", auto_merge="never", draft="always")
-    folder = OUT / model
     folder.mkdir(parents=True, exist_ok=True)
     if not (folder / "profiles").exists():
         (folder / "profiles").symlink_to(base.parent / "profiles")
@@ -69,6 +77,8 @@ def reset(model: str, issue: int) -> None:
         gh("pr", "close", ref["ref"].removeprefix("refs/heads/"), "-R", REPO)
         gh("api", "-X", "DELETE", f"repos/{REPO}/git/{ref['ref']}")
     shutil.rmtree(OUT / model / "workspace" / REPO / str(issue), ignore_errors=True)
+    for path in (OUT / model / str(issue)).glob(f"{DATABASE}*"):
+        path.unlink()
 
 
 def wonka(config: Path, *args: str, output: Path) -> int:
@@ -78,6 +88,24 @@ def wonka(config: Path, *args: str, output: Path) -> int:
         return subprocess.run(
             command, stdout=file, stderr=file, env=env, check=False
         ).returncode
+
+
+def issue_log(config: Path, issue: int, output: Path) -> dict | None:
+    """Return the issue's log as `wonka status` prints it, or None without one."""
+    env = {**os.environ, "WONKA_CONFIG": str(config)}
+    command = ["wonka", "status", f"{REPO}#{issue}"]
+    with output.open("w") as errors:
+        result = subprocess.run(
+            command,
+            stdout=subprocess.PIPE,
+            stderr=errors,
+            text=True,
+            env=env,
+            check=False,
+        )
+    if result.returncode or not result.stdout.strip():
+        return None
+    return json.loads(result.stdout)
 
 
 def objects(value: object):
@@ -90,7 +118,7 @@ def objects(value: object):
 
 
 def summarize(log: dict) -> dict:
-    """Read what a run did from its log.json."""
+    """Read what a run did from its log."""
     found = list(objects(log))
     rounds = log["runs"][-1]["rounds"] if log.get("runs") else []
     review = (
@@ -109,23 +137,22 @@ def summarize(log: dict) -> dict:
     }
 
 
-def run(model: str, config: Path, issue: int, task: str) -> dict:
+def run(model: str, base: Path, issue: int, task: str) -> dict:
     folder = OUT / model / str(issue)
-    folder.mkdir(parents=True, exist_ok=True)
-    workspace = OUT / model / "workspace" / REPO / str(issue)
     print(f"{model} {task}: running", flush=True)
     reset(model, issue)
+    config = write_config(model, issue, base)
     start = time.monotonic()
     url = f"https://github.com/{REPO}/issues/{issue}"
     if wonka(config, "plan", url, output=folder / "plan.out") == 0:
-        wonka(config, "apply", str(workspace / "plan.md"), output=folder / "apply.out")
+        wonka(config, "apply", url, output=folder / "apply.out")
     row = {
         "model": model,
         "task": task,
         "minutes": round((time.monotonic() - start) / 60, 1),
     }
-    if (workspace / "log.json").exists():
-        row |= summarize(json.loads((workspace / "log.json").read_text()))
+    if (log := issue_log(config, issue, folder / "status.out")) is not None:
+        row |= summarize(log)
     language = LANGUAGES[task.removeprefix("task-")]
     tests = [
         "sandbox",
@@ -176,9 +203,8 @@ def main() -> None:
         and (not args.tasks or issue["number"] in args.tasks)
     }
     for model in args.models:
-        config = write_config(model, base)
         for issue, task in sorted(tasks.items(), key=lambda item: item[1]):
-            run(model, config, issue, task)
+            run(model, base, issue, task)
     report()
 
 

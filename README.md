@@ -36,6 +36,8 @@ WONKA_CONFIG=~/Projects/Wonka/config.toml \
 ```
 
 Each model is a profile from the Wonka config and runs every role, on its own
-`bench/<model>/` branches, with auto-merge off. Each run starts over, closing
-the model's earlier pull request for the task. The Rust and C++ tasks need
+`bench/<model>/` branches, with auto-merge off. Each run keeps its config,
+database and Wonka's output in `bench-results/<model>/<issue>/`, and starts over:
+it closes the model's earlier pull request for the task and deletes its
+database, so the plan and log Wonka stored for the task go too. The Rust and C++ tasks need
 images for those toolchains in the Wonka config.
