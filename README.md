@@ -1,8 +1,10 @@
-# wonka-sandbox-test
+<h1 align="center">wonka-sandbox-test</h1>
 
-[![Built for Wonka](https://img.shields.io/badge/built%20for-Wonka-gold)](https://github.com/moises-querol/wonka)
-[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)](pyproject.toml)
-[![Apache 2.0 License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
+<p align="center">
+  <img src="https://img.shields.io/badge/python-3.12%2B-blue" alt="Python 3.12+">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue" alt="Apache 2.0 License"></a>
+  <a href="https://github.com/moises-querol/wonka"><img src="https://img.shields.io/badge/made%20by-Wonka-7B3F00" alt="made by Wonka"></a>
+</p>
 
 Tasks for comparing models through [Wonka](https://github.com/moises-querol/wonka).
 Each task has an issue in
