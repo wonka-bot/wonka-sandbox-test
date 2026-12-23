@@ -1,5 +1,9 @@
 # wonka-sandbox-test
 
+[![Built for Wonka](https://img.shields.io/badge/built%20for-Wonka-gold)](https://github.com/moises-querol/wonka)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)](pyproject.toml)
+[![Apache 2.0 License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
+
 Tasks for comparing models through [Wonka](https://github.com/moises-querol/wonka).
 Each task has an issue in
 `tasks/task-NN/issue.md`, input and expected-output files in
