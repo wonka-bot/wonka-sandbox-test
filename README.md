@@ -1,6 +1,7 @@
 # wonka-sandbox-test
 
-Tasks for comparing models through Wonka. Each task has an issue in
+Tasks for comparing models through [Wonka](https://github.com/moises-querol/wonka).
+Each task has an issue in
 `tasks/task-NN/issue.md`, input and expected-output files in
 `tasks/task-NN/tests/`, and its solution goes in
 `solutions/<language>/sol-task-NN/`. A task with more than one correct answer has a
@@ -31,9 +32,13 @@ each model, scores each solution with `scripts/run-tests.sh` in Wonka's
 container, and writes one table per task to `bench-results/summary.md`:
 
 ```bash
-WONKA_CONFIG=~/Projects/Wonka/config.toml \
+WONKA_CONFIG=~/.wonka/config.toml \
   python3 scripts/bench.py deepseek glm-high gemini-high --tasks 5 6 7
 ```
+
+The script needs write access to the repository, because it pushes branches, opens
+and closes pull requests, and deletes branches. To run it on your own copy, change
+`REPO` in `scripts/bench.py` and create an issue there from each `issue.md`.
 
 Each model is a profile from the Wonka config and runs every role, on its own
 `bench/<model>/` branches, with auto-merge off. Each run keeps its config,
@@ -41,3 +46,7 @@ database and Wonka's output in `bench-results/<model>/<issue>/`, and starts over
 it closes the model's earlier pull request for the task and deletes its
 database, so the plan and log Wonka stored for the task go too. The Rust and C++ tasks need
 images for those toolchains in the Wonka config.
+
+## License
+
+Licensed under the [Apache License 2.0](LICENSE).
